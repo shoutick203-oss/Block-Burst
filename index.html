@@ -9,6 +9,13 @@
   <meta property="og:description" content="A 3D block puzzle game built with Three.js where you drag candy-colored pieces onto an 8x8 board to clear rows and columns." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#091336" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Block Burst" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -424,6 +431,124 @@
       transform: scale(0.97);
     }
 
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      background: rgba(24, 37, 88, 0.85);
+      color: #e6f0ff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(36, 54, 122, 0.95);
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .secondary-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .secondary-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .secondary-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .install-guide-box {
+      background: rgba(8, 13, 38, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #dce6ff;
+    }
+
+    .install-guide-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .install-guide-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .install-status-msg {
+      margin: 10px 0 0;
+      font-size: 0.85rem;
+      color: #82f0b5;
+      min-height: 1.2em;
+    }
+
+    .offline-banner {
+      position: fixed;
+      left: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(14, 22, 56, 0.92);
+      border: 1px solid rgba(255, 212, 59, 0.42);
+      color: #ffe999;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(4, 8, 28, 0.45);
+      pointer-events: none;
+    }
+
+    .offline-banner svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .offline-banner.hidden,
+    .is-hidden {
+      display: none !important;
+    }
+
     @media (max-width: 520px) {
       .hud-header {
         padding: max(8px, env(safe-area-inset-top)) 10px 4px;
@@ -454,7 +579,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .score-value, .modal-card, .overlay, .icon-btn, .primary-btn {
+      .score-value, .modal-card, .overlay, .icon-btn, .primary-btn, .secondary-btn {
         transition: none;
       }
     }
@@ -500,6 +625,13 @@
             <line x1="16" y1="9" x2="22" y2="15" />
           </svg>
         </button>
+        <button id="install-btn" class="icon-btn" type="button" title="Install or Download Offline" aria-label="Install or Download Offline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
       </div>
 
       <!-- Current Score (Right) -->
@@ -513,6 +645,20 @@
   <!-- Floating Score & Combo Effects Layer -->
   <div id="fx-layer" aria-live="polite"></div>
 
+  <!-- Offline Connectivity Indicator -->
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="1" y1="1" x2="23" y2="23" />
+      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+      <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+      <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+      <line x1="12" y1="20" x2="12.01" y2="20" />
+    </svg>
+    <span>Offline Mode — Ready to Play</span>
+  </div>
+
   <!-- Start Screen Overlay -->
   <div id="start-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
     <div class="modal-card">
@@ -524,7 +670,43 @@
       </div>
       <h2 id="start-title" class="modal-title">Block Burst</h2>
       <p class="modal-subtitle">Drag 3D blocks onto the 8×8 board to fill rows and columns.</p>
-      <button id="play-btn" class="primary-btn" type="button">Play</button>
+      <div class="modal-actions">
+        <button id="play-btn" class="primary-btn" type="button">Play</button>
+        <button id="start-install-btn" class="secondary-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Install / Offline App</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install & Offline Download Modal -->
+  <div id="install-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal-card">
+      <h2 id="install-title" class="modal-title">Play Anywhere</h2>
+      <p class="modal-subtitle">Install Block Burst as an app on mobile or desktop, or save a standalone offline file.</p>
+      <div id="install-guide-box" class="install-guide-box">
+        <div id="install-guide-title" class="install-guide-title">Install App</div>
+        <ol id="install-guide-steps" class="install-guide-steps"></ol>
+      </div>
+      <div class="modal-actions">
+        <button id="pwa-install-action-btn" class="primary-btn is-hidden" type="button">Install App Now</button>
+        <button id="download-offline-btn" class="secondary-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
+          <span>Download Offline Version (.html)</span>
+        </button>
+        <button id="install-close-btn" class="secondary-btn" type="button">Back</button>
+      </div>
+      <div id="install-status-msg" class="install-status-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -547,10 +729,17 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
+  <script id="three-lib-script" src="/three.min.js"></script>
+  <script id="game-main-script">
     (() => {
       'use strict';
+      if (typeof window.THREE === 'undefined') {
+        const subtitle = document.querySelector('#start-overlay .modal-subtitle');
+        if (subtitle) {
+          subtitle.textContent = '3D engine is still loading or unavailable. Please reload while online once to cache assets.';
+        }
+        return;
+      }
 
       /* =========================================================================
        * 1. STORAGE & CONFIGURATION
@@ -2106,6 +2295,211 @@
       updateCameraLayout();
       generateFairTray();
       animate();
+
+      /* =========================================================================
+       * 11. PWA INSTALL, OFFLINE STATUS & STANDALONE HTML EXPORT
+       * ========================================================================= */
+      const installBtn = document.getElementById('install-btn');
+      const startInstallBtn = document.getElementById('start-install-btn');
+      const installOverlay = document.getElementById('install-overlay');
+      const installGuideTitle = document.getElementById('install-guide-title');
+      const installGuideSteps = document.getElementById('install-guide-steps');
+      const pwaInstallActionBtn = document.getElementById('pwa-install-action-btn');
+      const downloadOfflineBtn = document.getElementById('download-offline-btn');
+      const installCloseBtn = document.getElementById('install-close-btn');
+      const installStatusMsg = document.getElementById('install-status-msg');
+      const offlineBanner = document.getElementById('offline-banner');
+
+      let deferredInstallPrompt = null;
+
+      function isRunningStandalone() {
+        return (
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function isIOSDevice() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function updateConnectivityUI() {
+        if (navigator.onLine) {
+          offlineBanner.classList.add('hidden');
+        } else {
+          offlineBanner.classList.remove('hidden');
+        }
+      }
+
+      function renderInstallGuide() {
+        const isStandalone = isRunningStandalone();
+        const isSingleOfflineFile = Boolean(window.__BLOCK_BURST_OFFLINE_FILE__);
+
+        if (isStandalone || isSingleOfflineFile) {
+          installBtn.classList.add('is-hidden');
+          startInstallBtn.classList.add('is-hidden');
+          return;
+        }
+
+        installBtn.classList.remove('is-hidden');
+        startInstallBtn.classList.remove('is-hidden');
+
+        installGuideSteps.innerHTML = '';
+        const addStep = (text) => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          installGuideSteps.appendChild(li);
+        };
+
+        if (deferredInstallPrompt) {
+          pwaInstallActionBtn.classList.remove('is-hidden');
+          installGuideTitle.textContent = 'Ready to Install';
+          addStep('Click "Install App Now" below to add Block Burst to your home screen or desktop.');
+          addStep('Once installed, it launches full-screen and works completely offline.');
+        } else if (isIOSDevice()) {
+          pwaInstallActionBtn.classList.add('is-hidden');
+          installGuideTitle.textContent = 'iPhone & iPad (Safari)';
+          addStep('Tap the Share icon in Safari (square with an upward arrow).');
+          addStep('Scroll down and tap "Add to Home Screen", then tap Add.');
+        } else {
+          pwaInstallActionBtn.classList.add('is-hidden');
+          installGuideTitle.textContent = 'Mobile & Desktop Install';
+          addStep('On Chrome/Edge: open the browser menu or address bar and choose "Install Block Burst".');
+          addStep('On macOS Safari: click File -> Add to Dock, or download the standalone offline HTML file below.');
+        }
+
+        if (isSingleOfflineFile) {
+          downloadOfflineBtn.classList.add('is-hidden');
+        }
+      }
+
+      function openInstallModal() {
+        installStatusMsg.textContent = '';
+        renderInstallGuide();
+        installOverlay.classList.remove('hidden');
+      }
+
+      function closeInstallModal() {
+        installOverlay.classList.add('hidden');
+      }
+
+      installBtn.addEventListener('click', openInstallModal);
+      startInstallBtn.addEventListener('click', openInstallModal);
+      installCloseBtn.addEventListener('click', closeInstallModal);
+
+      installOverlay.addEventListener('click', (e) => {
+        if (e.target === installOverlay) closeInstallModal();
+      });
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        renderInstallGuide();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installStatusMsg.textContent = 'Block Burst installed! You can launch it from your home screen or apps.';
+        renderInstallGuide();
+      });
+
+      pwaInstallActionBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            installStatusMsg.textContent = 'Installing Block Burst...';
+            renderInstallGuide();
+          }
+        } catch (_) {
+          installStatusMsg.textContent = 'Use your browser menu to install, or download the offline HTML file below.';
+        }
+      });
+
+      downloadOfflineBtn.addEventListener('click', async () => {
+        downloadOfflineBtn.disabled = true;
+        installStatusMsg.textContent = 'Packaging standalone offline version...';
+        try {
+          const inlineLibEl = document.getElementById('three-lib-script');
+          let threeCode = '';
+          if (inlineLibEl && !inlineLibEl.getAttribute('src') && inlineLibEl.textContent) {
+            threeCode = inlineLibEl.textContent;
+          } else {
+            const resp = await fetch('/three.min.js', { cache: 'force-cache' });
+            if (!resp.ok) throw new Error('Could not load 3D engine');
+            threeCode = await resp.text();
+          }
+
+          const docClone = document.documentElement.cloneNode(true);
+          const removeSelectors = [
+            'link[rel="manifest"]',
+            'link[rel="apple-touch-icon"]',
+            'link[rel="icon"]',
+            'script#vite-plugin-pwa\\:register-sw',
+            'script#vite-plugin-pwa\\:register-dev-sw',
+            'script[src*="registerSW"]',
+            'script[src*="dev-sw"]',
+            'script[src*="/@vite"]',
+            'script[src*="@vite"]'
+          ];
+          removeSelectors.forEach((sel) => {
+            docClone.querySelectorAll(sel).forEach((el) => el.remove());
+          });
+
+          const clonedCanvas = docClone.querySelector('#webgl-canvas');
+          if (clonedCanvas) clonedCanvas.classList.remove('dragging');
+          const clonedStart = docClone.querySelector('#start-overlay');
+          if (clonedStart) clonedStart.classList.remove('hidden');
+          const clonedGameOver = docClone.querySelector('#gameover-overlay');
+          if (clonedGameOver) clonedGameOver.classList.add('hidden');
+          const clonedInstall = docClone.querySelector('#install-overlay');
+          if (clonedInstall) clonedInstall.classList.add('hidden');
+          const clonedFx = docClone.querySelector('#fx-layer');
+          if (clonedFx) clonedFx.innerHTML = '';
+          const clonedScore = docClone.querySelector('#score-val');
+          if (clonedScore) clonedScore.textContent = '0';
+          const clonedInstallBtn = docClone.querySelector('#install-btn');
+          if (clonedInstallBtn) clonedInstallBtn.classList.add('is-hidden');
+          const clonedStartInstallBtn = docClone.querySelector('#start-install-btn');
+          if (clonedStartInstallBtn) clonedStartInstallBtn.classList.add('is-hidden');
+
+          const threeTag = docClone.querySelector('#three-lib-script');
+          if (threeTag) {
+            threeTag.removeAttribute('src');
+            threeTag.textContent = '__BLOCK_BURST_INLINE_THREE__';
+          }
+
+          const safeThree = threeCode.replace(/<\/script/gi, '<\\/script');
+          let htmlOutput = '<!doctype html>\n' + docClone.outerHTML;
+          htmlOutput = htmlOutput.replace(
+            '__BLOCK_BURST_INLINE_THREE__',
+            () => 'window.__BLOCK_BURST_OFFLINE_FILE__ = true;\n' + safeThree
+          );
+
+          const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'block-burst-offline.html';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          installStatusMsg.textContent = 'Downloaded block-burst-offline.html — open it anytime with no internet!';
+        } catch (_) {
+          installStatusMsg.textContent = 'Could not package offline file right now. Please try again.';
+        } finally {
+          downloadOfflineBtn.disabled = false;
+        }
+      });
+
+      window.addEventListener('online', updateConnectivityUI);
+      window.addEventListener('offline', updateConnectivityUI);
+      updateConnectivityUI();
+      renderInstallGuide();
     })();
   </script>
 </body>

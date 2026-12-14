@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2764" />
+      <stop offset="55%" stop-color="#0f173e" />
+      <stop offset="100%" stop-color="#221244" />
+    </linearGradient>
+    <linearGradient id="redCube" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6584" />
+      <stop offset="100%" stop-color="#e32248" />
+    </linearGradient>
+    <linearGradient id="goldCube" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe055" />
+      <stop offset="100%" stop-color="#f59a00" />
+    </linearGradient>
+    <linearGradient id="greenCube" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#47ec86" />
+      <stop offset="100%" stop-color="#12b866" />
+    </linearGradient>
+    <linearGradient id="cyanCube" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#47d9ff" />
+      <stop offset="100%" stop-color="#2563f5" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6" />
+  <rect x="96" y="96" width="146" height="146" rx="30" fill="url(#redCube)" />
+  <rect x="116" y="114" width="106" height="28" rx="14" fill="rgba(255,255,255,0.28)" />
+  <rect x="270" y="96" width="146" height="146" rx="30" fill="url(#goldCube)" />
+  <rect x="290" y="114" width="106" height="28" rx="14" fill="rgba(255,255,255,0.28)" />
+  <rect x="96" y="270" width="146" height="146" rx="30" fill="url(#greenCube)" />
+  <rect x="116" y="288" width="106" height="28" rx="14" fill="rgba(255,255,255,0.28)" />
+  <rect x="270" y="270" width="146" height="146" rx="30" fill="url(#cyanCube)" />
+  <rect x="290" y="288" width="106" height="28" rx="14" fill="rgba(255,255,255,0.28)" />
+</svg>
