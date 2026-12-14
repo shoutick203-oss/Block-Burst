@@ -1,0 +1,6 @@
+{
+  "name": "Block Burst",
+  "description": "A 3D block puzzle game built with Three.js where you drag candy-colored pieces onto an 8x8 board to clear rows and columns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
